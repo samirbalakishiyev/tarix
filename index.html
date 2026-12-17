@@ -914,7 +914,7 @@ function newHome(){
  ${tile('data-a="chr"','','⏳','Xronologiya','Tarix kartları · lent · sıra')}
  ${tile('data-a="mis"','bad','✕','Səhvlərim',m?'Səhvlərini yenidən işlə':'Hələ səhvin yoxdur',m?`<span class="pill">${m}</span>`:'')}
  ${tile('data-a="top5"','t5t','🏆','Top 5','Həftənin ən yaxşıları')}
- ${tile('data-a="soon" data-t="Mənim kitabxanam"','wide libt','📚','Mənim kitabxanam','Azərbaycan dilində kitablar · hazırlanır')}
+ ${tile('data-a="soon" data-t="Ödənişli PDF-lər"','wide libt','📄','Ödənişli PDF-lər','Tezliklə')}
  ${tile('data-a="apps"','wide appt','🔗','Digər tətbiqlərimiz',ap.length+' tətbiq · toxun və keç')}
  </div><div class="duo"><button data-a="fb">✍️ Təklif və rəylər</button><button data-a="books">📚 Kitablarımız</button></div>`;
 }
@@ -924,7 +924,7 @@ function top5View(){
  '<p class="note">Siyahı hər həftə (bazar ertəsi) sıfırlanır. Həftə ərzində ən çox düz cavab verən 5 şagird göstərilir.</p>';
 }
 function appsView(){return top('Digər tətbiqlərimiz','Toxun və keç','home')+appsList().map(a=>`<a class="row" href="${esc(a.url)}" target="_blank" rel="noopener"><span class="ic" style="background:#7A2E00">🔗</span><span class="tx"><b>${esc(a.name)}</b><span>${esc(a.desc||a.url)}</span></span><span class="ar">›</span></a>`).join('')}
-function soonView(t){return top(t,'','home')+`<div class="gate"><h2>Hazırlanır…</h2><p>Bu bölmə tezliklə əlavə olunacaq.</p></div>`}
+function soonView(t){return top(t,"","home")+(t==="Ödənişli PDF-lər"?`<div class="gate"><h2>Tezliklə…</h2><p>Bu bölmədə ödənişli PDF test kitabları və vəsaitlər yerləşdiriləcək.</p></div>`:`<div class="gate"><h2>Hazırlanır…</h2><p>Bu bölmə tezliklə əlavə olunacaq.</p></div>`)}
 function fbView(){return top('Təklif və rəylər','Fikrini bizə yaz','home')+`<div class="gate"><p>Tətbiq haqqında təklif, rəy və ya tapdığın səhvi yaz. Mesajın müəllimə çatacaq.</p><textarea id="fb-t" placeholder="Mesajınız…"></textarea><div class="err" id="fb-e"></div><button class="gbtn" data-a="fbsend">Göndər</button></div>`}
 /* müəllim paneli */
 let AD={tab:'u',users:null,fb:null,ann:null,f:'all',busy:false};
