@@ -18,7 +18,7 @@ button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 .wrap{max-width:720px;margin:0 auto;padding:0 16px 40px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
-<link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="img/icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Tarix"><meta name="theme-color" content="#C2560C">
+<link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="img/icon-192.png?v=2"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Tarix"><meta name="theme-color" content="#C2560C">
 </head>
 <body>
 <style>
@@ -42,15 +42,15 @@ button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 .capr svg{width:46px;height:32px}
 .capr i{display:block;width:2px;height:30px;background:var(--gold);border-radius:2px}
 .top2 .brand{margin:0;font:800 1.45rem/1.12 "Noto Sans",system-ui,sans-serif;letter-spacing:-.01em;cursor:pointer;color:#fff}
-.top2 .brand .gd{display:block;color:var(--gold)}
+.top2 .brand .gd{display:block;color:#fff}
 .top2 .hr{display:flex;flex-direction:column;align-items:flex-end;gap:8px;max-width:58%}
 .hbtns{display:flex;gap:10px}
 .homeb,.logo{height:44px;border-radius:13px;display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0}
 .homeb{width:44px;border:1.5px solid rgba(255,255,255,.85);background:rgba(255,255,255,.08);color:#fff}
 .homeb svg{width:22px;height:22px}
 .logo{width:54px;border:1.5px solid var(--gold);background:rgba(58,21,0,.18);color:var(--gold);font:800 .98rem "Noto Sans";letter-spacing:-.02em}
-.hsub{margin:0;text-align:right;font-size:.8rem;line-height:1.35;color:#FFF3E2}
-.hsub b{color:var(--brown);font-weight:800}
+.hsub{margin:0;text-align:right;font-size:.8rem;line-height:1.35;color:#111}
+.hsub b{color:#111;font-weight:800;font-size:1.12em}
 .lnkb{border:1.5px solid rgba(255,255,255,.9);background:transparent;color:#fff;border-radius:999px;padding:5px 13px;font:600 .84rem "Noto Sans";cursor:pointer}
 .hwave{position:absolute;left:0;right:0;bottom:-1px;width:100%;height:26px;z-index:1;display:block}
 .hwave .fl{fill:var(--bg)}
@@ -156,6 +156,23 @@ button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 .edf textarea{min-height:0}
 .edf label.chk{display:flex;gap:8px;align-items:flex-start;font:400 .92rem "Noto Sans";margin:6px 0}
 .edf label.chk input{width:auto;margin-top:3px}
+
+.bkh{margin:6px 0 4px;font:800 1.05rem "Noto Sans"}
+.books{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.book{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:8px;display:flex;flex-direction:column;gap:4px;min-width:0}
+.book .bimg{border:0;padding:0;background:#fff;border-radius:10px;overflow:hidden;cursor:zoom-in}
+.book .bimg img{width:100%;display:block;aspect-ratio:520/693;object-fit:cover}
+.book .bg{font-weight:800;font-size:.86rem;color:#7A2E00;margin-top:2px}
+:root[data-theme=dark] .book .bg{color:#FFB46A}
+.book .bt{font-weight:700;font-size:.78rem;line-height:1.25}
+.book .bf{font-size:.68rem;color:var(--mut);line-height:1.3}
+.book .border{margin-top:auto;display:flex;align-items:center;justify-content:center;gap:5px;background:#25D366;color:#fff;text-decoration:none;border-radius:9px;padding:7px 4px;font-weight:800;font-size:.76rem}
+.book .border svg{width:14px;height:14px}
+.lbx{position:fixed;inset:0;background:rgba(0,0,0,.85);display:grid;place-items:center;z-index:95;padding:16px;cursor:zoom-out}
+.lbx img{max-width:100%;max-height:100%;border-radius:10px}
+
+a.row{text-decoration:none;color:var(--ink)}
+a.row .tx span{color:var(--mut)}
 </style>
 <header class="top2" id="hero"><div class="hin">
 <div class="hl"><div class="capr"><svg viewBox="0 0 64 44" fill="none" stroke="#FFD27A" stroke-width="2.6" stroke-linejoin="round" aria-hidden="true"><path d="M32 4 2 16l30 12 30-12z" fill="rgba(255,210,122,.15)"/><path d="M14 21v11c0 4 8 8 18 8s18-4 18-8V21"/><path d="M58 17v13"/><circle cx="58" cy="32" r="2.4" fill="#FFD27A"/></svg><i></i></div><h1 class="brand" data-g="home">Azərbaycan və<span class="gd">Dünya Tarixi</span></h1></div>
@@ -713,7 +730,7 @@ function render(){
  if(!AC&&!U&&v!=='adm'){app.innerHTML=regView();return}
  if(!isOpen()){app.innerHTML=lockView();return}
  if(v==='adm'&&!AC){view={v:'home'};return render()}
- const X=v==='qed'?(AC?edView():''):v==='adm'?admView():v==='top5'?top5View():v==='apps'?appsView():v==='soon'?soonView(view.t):v==='fb'?fbView():null;
+ const X=v==='qed'?(AC?edView():''):v==='adm'?admView():v==='top5'?top5View():v==='apps'?appsView():v==='books'?booksView():v==='soon'?soonView(view.t):v==='fb'?fbView():null;
  if(X!=null){app.innerHTML=X;return}
  app.innerHTML=v==='kart'?kartHome():v==='kplay'?kPlay():v==='eras'?eras():v==='sx'?sxHome():v==='sxu'?sxU():v==='sxm'?sxM():v==='sxms'?sxMs(view.s):v==='sxmt'?sxMt(view.s,view.j):v==='home'?home():v==='sec'?sec(view.s):v==='topic'?topic(view.s,view.i):v==='run'?run():v==='mis'?mis():v==='chr'?chr():v==='lent'?lent():v==='pair'?pair():order();
  if(AC&&v==='run'&&ctx&&!ctx.done){const qc=app.querySelector('.qc'),it=ctx.items[ctx.i];if(qc)qc.insertAdjacentHTML('beforeend',`<button class="edb" data-a="qed">✏️ Düzəliş et${ORIG[it.id+'|'+it.i]?' <span class="edtag">(düzəldilib)</span>':''}</button>`)}
@@ -770,7 +787,7 @@ app.addEventListener('click',ev=>{
  else if(a==='cnext'){cg=null;render()}
 });
 app.addEventListener('input',ev=>{const t=ev.target;if(t.dataset&&t.dataset.code&&ctx){ctx.tmp[ctx.i]=t.value;return}if(t.dataset&&t.dataset.w!=null&&ctx&&ctx.tmp[ctx.i])ctx.tmp[ctx.i][+t.dataset.w]=t.value});
-const XA=new Set(['qed','qedx','qsave','qreset','adexit','about','top5','apps','soon','fb','annok','reg','recheck','fbsend','admout','adtab','adf','adre','adcsv','adpay','adend','adunpay','adblock','adteach','adedit','addel','fbread','fbdel','anpost','anrep','anoff','andel','apadd','apdel']);
+const XA=new Set(['qed','qedx','qsave','qreset','adexit','books','bkimg','about','top5','apps','soon','fb','annok','reg','recheck','fbsend','admout','adtab','adf','adre','adcsv','adpay','adend','adunpay','adblock','adteach','adedit','addel','fbread','fbdel','anpost','anrep','anoff','andel','apadd','apdel']);
 
 /* ===== Qeydiyyat, abunə, Top 5, elan, müəllim paneli (Google Sheet + Apps Script) ===== */
 const API_URL='https://script.google.com/macros/s/AKfycbwYzRKpSmdn_oqhSZhQqnZjFvgXxQytkzraBr_QJEXuaOUV5UizihqAirzWYxNcyxiLeg/exec';
@@ -821,14 +838,26 @@ const ICS={
 };
 const SOCN={wa:'WhatsApp',ig:'Instagram',tt:'TikTok',fb:'Facebook',yt:'YouTube',tg:'Telegram',web:'Sayt'};
 const TEACH=[
- {nm:'Anar İsayev',img:'img/anar.webp?v=2',tg:'BLOK İMTAHANLARINA HAZIRLIQ',
-  soc:[['fb','https://www.facebook.com/share/1F1PjoCMCu/'],['yt','https://m.youtube.com/@anar.isayev'],['tg','https://t.me/anarisayevtarix'],['web','https://tarix.ai']],
+ {nm:'Anar İsayev',img:'img/anar.webp?v=3',tg:'BLOK İMTAHANLARINA HAZIRLIQ',
+  soc:[['wa','https://wa.me/994515503750'],['fb','https://www.facebook.com/share/1F1PjoCMCu/'],['yt','https://m.youtube.com/@anar.isayev'],['tg','https://t.me/anarisayevtarix'],['web','https://tarix.ai']],
   about:'<p><b>Anar İsayev</b><br>Tarix müəllimi | Tədris vəsaitlərinin müəllifi</p><p>Azərbaycan Dövlət Pedaqoji Universitetinin Tarix müəllimliyi ixtisası üzrə bakalavr və magistratura pillələrini fərqlənmə ilə bitirib.</p><p>Orta məktəb şagirdlərinin, abituriyentlərin və tarix müəllimlərinin peşəkar hazırlığı istiqamətində fəaliyyət göstərir.</p><p>Azərbaycan tarixi və Ümumi tarix üzrə bir sıra tədris vəsaitlərinin həmmüəllifidir.</p>'},
- {nm:'Samir Balakişiyev',img:'img/samir.webp?v=2',tg:'BURAXILIŞ İMTAHANINA HAZIRLIQ',
+ {nm:'Samir Balakişiyev',img:'img/samir.webp?v=3',tg:'BURAXILIŞ İMTAHANINA HAZIRLIQ',
   soc:[['wa','https://wa.me/SamirBalakishiyev?s=p'],['ig','https://www.instagram.com/samir_balakishiyev_eng_tchr'],['tt','https://www.tiktok.com/@samirbalakishiyev_1985'],['fb','https://www.facebook.com/share/1CyxRwQE2Y/'],['yt','https://www.youtube.com/@balakishiyev.s5902']],
   about:'<p><b>Samir Balakişiyev</b><br>İngilis dili müəllimi · Buraxılış imtahanına hazırlıq</p><p><b>İş təcrübəsi</b></p><ul><li>TDV-BTL (Dəyanət Liseyi) — 4 il</li><li>Kaspi kursları — 4 il</li><li>Araz kursları — 4 il</li></ul><p><b>Hazırda</b> repetitorluq fəaliyyəti ilə məşğuldur. Onlayn və əyani dərslər keçir.</p><p>Bu tətbiqi Anar İsayevin testləri əsasında hazırlayıb.</p>'}
 ];
-const DEF_APPS=[{name:'MİQ və Sertifikasiya Hazırlığı',url:'https://samirbalakishiyev.github.io/miq-sertifikasiya/',desc:'İngilis dili: lüğət, mövzu sınaqları, ümumi sınaqlar'}];
+const DEF_APPS=[
+ {name:'MİQ və Sertifikasiya Hazırlığı',url:'https://samirbalakishiyev.github.io/miq-sertifikasiya/',desc:'İngilis dili: lüğət, mövzu sınaqları, ümumi sınaqlar'},
+ {name:'My New Vocabulary',url:'https://samirbalakishiyev.github.io/my-new-vocabulary/',desc:'Yeni sözlər öyrən, yadda saxla'},
+ {name:'English 5–11',url:'https://samirbalakishiyev.github.io/english-5-11/',desc:'5–11-ci siniflər üçün ingilis dili'},
+ {name:'English 1–4',url:'https://samirbalakishiyev.github.io/english-1-4/',desc:'1–4-cü siniflər üçün ingilis dili'},
+ {name:'Game Club',url:'https://samirbalakishiyev.github.io/game-club/',desc:'Oyunlarla öyrən'}];
+const BOOKS=[{"img": "img/book1.webp", "g": "6-7-8-ci siniflər", "t": "English — Dinləmə, oxu və yazı test bankı", "f": "30 units · Listenings · Readings · Short texts · Picture descriptions · Essay writing tasks · Vocabulary (Eng-Az-Rus) · QR audio dəstəkli"}, {"img": "img/book2.webp", "g": "Buraxılış 8–9 · I hissə", "t": "English — Dinləmə, oxu və yazı test bankı", "f": "50 units · Listenings · Longer readings · Short readings · Picture descriptions · Vocabulary (Az-Rus) · Answer keys · Audio scripts · Writing tasks"}, {"img": "img/book3.webp", "g": "Buraxılış 9 · II hissə", "t": "English — Dinləmə, oxu və yazı test bankı", "f": "50 units · Listenings · Longer readings · Short readings · Picture descriptions · Vocabulary (Az-Rus) · Answer keys · Audio scripts · Writing tasks"}, {"img": "img/book4.webp", "g": "Buraxılış · 10-cu sinif", "t": "English — Dinləmə, oxu və yazı test bankı", "f": "50 units · Readings · Listenings · Essays · Vocabulary"}, {"img": "img/book5.webp", "g": "Buraxılış · 11-ci sinif", "t": "English — Dinləmə, oxu və yazı test bankı", "f": "50 units · Readings · Listenings · Essays · Vocabulary"}];
+function booksView(){
+ return top('Kitablarımız','Samir Balakişiyev','home')+`<p class="note" style="margin:0 0 10px">Müəlliflər: Samir Balakişiyev, Ceyhun Kərimov · RM Nəşriyyatı · 2026–2027</p>
+ <div class="books">${BOOKS.map((b,i)=>`<div class="book"><button class="bimg" type="button" data-a="bkimg" data-i="${i}" aria-label="${esc(b.g)} — böyüt"><img src="${b.img}" alt="${esc(b.g)}" loading="lazy"></button>
+ <span class="bg">${esc(b.g)}</span><span class="bt">${esc(b.t)}</span><span class="bf">${esc(b.f)}</span>
+ <a class="border" href="https://wa.me/${WA_NUM}?text=${encodeURIComponent('Salam! '+b.g+' kitabını sifariş etmək istəyirəm.')}" target="_blank" rel="noopener">${ICS.wa} Sifariş · WhatsApp</a></div>`).join('')}</div>
+ <h3 class="bkh" style="margin-top:20px">Anar İsayev</h3><div class="empty">📚 Kitablar tezliklə əlavə olunacaq.</div>`}
 const appsList=()=>(CFG.apps&&CFG.apps.length)?CFG.apps:DEF_APPS;
 function teachersHtml(){
  return `<section class="tc2">${TEACH.map((t,i)=>`<article class="tcard"><div class="ph"><img src="${t.img}" alt="${esc(t.nm)}" loading="lazy"><div class="wn">${esc(t.nm)}</div></div>
@@ -882,7 +911,7 @@ function newHome(){
  ${tile('data-a="top5"','t5t','🏆','Top 5','Həftənin ən yaxşıları')}
  ${tile('data-a="soon" data-t="My Library"','wide libt','📚','My Library','Mənim kitabxanam · hazırlanır')}
  ${tile('data-a="apps"','wide appt','🔗','Digər tətbiqlərimiz',ap.length+' tətbiq · toxun və keç')}
- </div><div class="duo"><button data-a="fb">✍️ Təklif və rəylər</button><button data-a="soon" data-t="Kitablarımız">📚 Kitablarımız</button></div>`;
+ </div><div class="duo"><button data-a="fb">✍️ Təklif və rəylər</button><button data-a="books">📚 Kitablarımız</button></div>`;
 }
 function top5View(){
  const L=CFG.top||[];const md=['🥇','🥈','🥉','4','5'];
@@ -954,6 +983,8 @@ async function handleExtra(a,d,b){
  if(a==='top5'){go({v:'top5'});refreshStatus();return true}
  if(a==='apps'){go({v:'apps'});return true}
  if(a==='soon'){go({v:'soon',t:d.t});return true}
+ if(a==='books'){go({v:'books'});return true}
+ if(a==='bkimg'){const l=document.createElement('div');l.className='lbx';l.innerHTML=`<img src="${BOOKS[+d.i].img}" alt="">`;l.onclick=()=>l.remove();document.body.appendChild(l);return true}
  if(a==='fb'){go({v:'fb'});return true}
  if(a==='annok'){const rd=ls.get(AKEY)||[];rd.push(d.id);ls.set(AKEY,rd.slice(-50));render();return true}
  if(a==='reg'){
