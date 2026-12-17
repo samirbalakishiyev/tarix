@@ -18,6 +18,7 @@ button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 .wrap{max-width:720px;margin:0 auto;padding:0 16px 40px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
+<link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="img/icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Tarix"><meta name="theme-color" content="#C2560C">
 </head>
 <body>
 <style>
@@ -148,6 +149,13 @@ button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 .auinfo p{margin:0 0 8px}
 .loading{color:var(--mut);padding:16px;text-align:center}
 @media(max-width:380px){.top2 .brand{font-size:1.22rem}.hsub{font-size:.74rem}.tile{padding:12px 10px}.tile .ic2{width:40px;height:40px}}
+
+.edb{display:block;margin:12px 0 0 auto;border:1.5px dashed #C2560C;background:transparent;color:#C2560C;border-radius:10px;padding:7px 12px;font:700 .88rem "Noto Sans";cursor:pointer}
+.edtag{display:inline-block;margin-left:6px;font:700 .7rem "Noto Sans";color:#C2560C}
+.edf select{width:100%;padding:11px 12px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font:inherit}
+.edf textarea{min-height:0}
+.edf label.chk{display:flex;gap:8px;align-items:flex-start;font:400 .92rem "Noto Sans";margin:6px 0}
+.edf label.chk input{width:auto;margin-top:3px}
 </style>
 <header class="top2" id="hero"><div class="hin">
 <div class="hl"><div class="capr"><svg viewBox="0 0 64 44" fill="none" stroke="#FFD27A" stroke-width="2.6" stroke-linejoin="round" aria-hidden="true"><path d="M32 4 2 16l30 12 30-12z" fill="rgba(255,210,122,.15)"/><path d="M14 21v11c0 4 8 8 18 8s18-4 18-8V21"/><path d="M58 17v13"/><circle cx="58" cy="32" r="2.4" fill="#FFD27A"/></svg><i></i></div><h1 class="brand" data-g="home">Azərbaycan və<span class="gd">Dünya Tarixi</span></h1></div>
@@ -705,15 +713,16 @@ function render(){
  if(!AC&&!U&&v!=='adm'){app.innerHTML=regView();return}
  if(!isOpen()){app.innerHTML=lockView();return}
  if(v==='adm'&&!AC){view={v:'home'};return render()}
- const X=v==='adm'?admView():v==='top5'?top5View():v==='apps'?appsView():v==='soon'?soonView(view.t):v==='fb'?fbView():null;
+ const X=v==='qed'?(AC?edView():''):v==='adm'?admView():v==='top5'?top5View():v==='apps'?appsView():v==='soon'?soonView(view.t):v==='fb'?fbView():null;
  if(X!=null){app.innerHTML=X;return}
  app.innerHTML=v==='kart'?kartHome():v==='kplay'?kPlay():v==='eras'?eras():v==='sx'?sxHome():v==='sxu'?sxU():v==='sxm'?sxM():v==='sxms'?sxMs(view.s):v==='sxmt'?sxMt(view.s,view.j):v==='home'?home():v==='sec'?sec(view.s):v==='topic'?topic(view.s,view.i):v==='run'?run():v==='mis'?mis():v==='chr'?chr():v==='lent'?lent():v==='pair'?pair():order();
+ if(AC&&v==='run'&&ctx&&!ctx.done){const qc=app.querySelector('.qc'),it=ctx.items[ctx.i];if(qc)qc.insertAdjacentHTML('beforeend',`<button class="edb" data-a="qed">✏️ Düzəliş et${ORIG[it.id+'|'+it.i]?' <span class="edtag">(düzəldilib)</span>':''}</button>`)}
  const c=document.querySelector('#nav .cur');if(c)c.scrollIntoView({block:'nearest',inline:'center'});
 }
 app.addEventListener('click',ev=>{
  const b=ev.target.closest('[data-a]');if(!b||b.disabled)return;
  const a=b.dataset.a,d=b.dataset;
- if(XA.has(a)){handleExtra(a,d,b);return}
+ if(XA.has(a)){if(a[0]==='q')edHandle(a,d,b);else handleExtra(a,d,b);return}
  if(a==='home')go({v:'home'});
  else if(a==='sec')go({v:'sec',s:d.s});
  else if(a==='topic')go({v:'topic',s:d.s,i:+d.i});
@@ -761,7 +770,7 @@ app.addEventListener('click',ev=>{
  else if(a==='cnext'){cg=null;render()}
 });
 app.addEventListener('input',ev=>{const t=ev.target;if(t.dataset&&t.dataset.code&&ctx){ctx.tmp[ctx.i]=t.value;return}if(t.dataset&&t.dataset.w!=null&&ctx&&ctx.tmp[ctx.i])ctx.tmp[ctx.i][+t.dataset.w]=t.value});
-const XA=new Set(['about','top5','apps','soon','fb','annok','reg','recheck','fbsend','admout','adtab','adf','adre','adcsv','adpay','adend','adunpay','adblock','adteach','adedit','addel','fbread','fbdel','anpost','anrep','anoff','andel','apadd','apdel']);
+const XA=new Set(['qed','qedx','qsave','qreset','adexit','about','top5','apps','soon','fb','annok','reg','recheck','fbsend','admout','adtab','adf','adre','adcsv','adpay','adend','adunpay','adblock','adteach','adedit','addel','fbread','fbdel','anpost','anrep','anoff','andel','apadd','apdel']);
 
 /* ===== Qeydiyyat, abunə, Top 5, elan, müəllim paneli (Google Sheet + Apps Script) ===== */
 const API_URL='https://script.google.com/macros/s/AKfycbwYzRKpSmdn_oqhSZhQqnZjFvgXxQytkzraBr_QJEXuaOUV5UizihqAirzWYxNcyxiLeg/exec';
@@ -770,7 +779,7 @@ const UKEY='tarix_user',CKEY='tarix_cfg',DKEY='tarix_dev',AKEY='tarix_ann_read';
 const ls={get:k=>{try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set:(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 let U=ls.get(UKEY),CFG=ls.get(CKEY)||{ann:null,apps:[],top:[]};
 let DEV=ls.get(DKEY);if(!DEV){DEV='d'+Math.random().toString(36).slice(2,10)+Date.now().toString(36);ls.set(DKEY,DEV)}
-let AC=null;try{AC=sessionStorage.getItem('tarix_ac')}catch(e){}
+let AC=null;try{AC=localStorage.getItem('tarix_ac')}catch(e){}
 async function api(q){
  const r=await fetch(API_URL,{method:'POST',body:JSON.stringify(q)});
  const j=await r.json();if(!j.ok)throw new Error(j.err||'Xəta baş verdi');return j;
@@ -787,10 +796,10 @@ function isOpen(){
 }
 function setUser(u,cfg){if(u){U=u;ls.set(UKEY,u)}if(cfg){CFG=cfg;ls.set(CKEY,cfg)}}
 async function refreshStatus(){
- if(!U)return;
- try{const was=isOpen();const r=await api({a:'status',phone:U.phone,device:DEV});
-  if(r.user)setUser(r.user,r.cfg);else{setUser(null,r.cfg);U=null;localStorage.removeItem(UKEY)}
-  if(was!==isOpen()||view.v==='home'||view.v==='gate')render();
+ try{const was=isOpen();const r=await api({a:'status',phone:U?U.phone:'0',device:DEV});
+  if(U&&r.user)setUser(r.user,r.cfg);else{if(U){U=null;localStorage.removeItem(UKEY)}setUser(null,r.cfg)}
+  const ch=await checkEdits();
+  if(was!==isOpen()||['home','top5','apps'].includes(view.v)||(ch&&view.v!=='qed'))render();
  }catch(e){}
 }
 /* irəliləyişin Sheet-ə göndərilməsi */
@@ -891,13 +900,13 @@ async function adLoad(what){
   if(what==='u'){AD.users=(await api({a:'users',code:AC})).users||[]}
   if(what==='f'){AD.fb=(await api({a:'feedbacks',code:AC})).list||[]}
   if(what==='e'){AD.ann=(await api({a:'annList',code:AC})).list||[]}
-  if(what==='t'){const r=await api({a:'status',phone:'0'}).catch(()=>null);if(r&&r.cfg)setUser(null,r.cfg)}
+  if(what==='t'){const r=await api({a:'status',phone:'0'}).catch(()=>null);if(r&&r.cfg){CFG=r.cfg;ls.set(CKEY,r.cfg)}}
  }catch(e){toast(e.message);if(what==='u'&&!AD.users)AD.users=[];if(what==='f'&&!AD.fb)AD.fb=[];if(what==='e'&&!AD.ann)AD.ann=[]}
  if(view.v==='adm')render();
 }
 function admView(){
  const fbN=(AD.fb||[]).filter(x=>!x.read).length;
- let h=top('Müəllim paneli','Azərbaycan və Dünya Tarixi','admout')+`<div class="adm"><div class="tabs">
+ let h=top('Müəllim paneli','Azərbaycan və Dünya Tarixi','admout')+`<div class="adm"><p class="note" style="margin:0 0 8px">✏️ Müəllim rejimi açıqdır – hər sualın altında “Düzəliş et” düyməsi görünür. <button class="abt2" data-a="adexit" style="margin:0 0 0 6px">🚪 Çıxış</button></p><div class="tabs">
  ${[['u','👥 İstifadəçilər'],['f','✍️ Rəylər'+(fbN?`<span class="bad2">${fbN}</span>`:'')],['e','📌 Elan'],['t','🔗 Tətbiqlər']].map(([k,t])=>`<button class="${AD.tab===k?'on':''}" data-a="adtab" data-k="${k}">${t}</button>`).join('')}</div>`;
  if(AD.tab==='u'){
   if(!AD.users){adLoad('u');return h+'<div class="loading">Yüklənir…</div></div>'}
@@ -961,7 +970,8 @@ async function handleExtra(a,d,b){
  if(a==='recheck'){b.disabled=true;b.textContent='Yoxlanılır…';await refreshStatus();if(!isOpen()){toast('Abunə hələ aktiv edilməyib');render()}return true}
  if(a==='fbsend'){const t=document.getElementById('fb-t').value.trim(),e=document.getElementById('fb-e');if(!t){e.textContent='Mesajı yazın.';return true}
   b.disabled=true;try{await api({a:'feedback',who:U?U.name+' '+U.surname:'',phone:U?U.phone:'',text:t});toast('Təşəkkür edirik! Mesajınız göndərildi.');go({v:'home'})}catch(x){e.textContent=x.message;b.disabled=false}return true}
- if(a==='admout'){AC=null;try{sessionStorage.removeItem('tarix_ac')}catch(e){}go({v:'home'});return true}
+ if(a==='admout'){go({v:'home'});return true}
+ if(a==='adexit'){const r=await modal('Çıxış','<p>Müəllim rejimindən çıxılsın? Yenidən girmək üçün kodu yazmaq lazım olacaq.</p>',[{t:'Xeyr',v:0},{t:'Çıx',v:1,p:1}]);if(r.k){AC=null;try{localStorage.removeItem('tarix_ac')}catch(e){}go({v:'home'})}return true}
  if(a==='adtab'){AD.tab=d.k;render();return true}
  if(a==='adf'){AD.f=d.k;render();return true}
  if(a==='adre'){AD.users=null;render();return true}
@@ -992,11 +1002,79 @@ hero.addEventListener('click',async ev=>{
  else if(g==='copy'){const u=location.href.split('#')[0].split('?')[0];try{await navigator.clipboard.writeText(u);toast('Link kopyalandı')}catch(e){prompt('Linki kopyalayın:',u)}}
  else if(g==='logo'){if(AC){go({v:'adm'});return}const cb=document.getElementById('codebar');cb.hidden=!cb.hidden;if(!cb.hidden)document.getElementById('acode').focus()}
  else if(g==='codeok'){const c=document.getElementById('acode').value.trim();if(!c)return;b.disabled=true;
-  try{await api({a:'adminCheck',code:c});AC=c;try{sessionStorage.setItem('tarix_ac',c)}catch(e){}document.getElementById('codebar').hidden=true;document.getElementById('acode').value='';AD.users=null;AD.fb=null;AD.ann=null;go({v:'adm'})}catch(e){toast(e.message)}b.disabled=false}
+  try{await api({a:'adminCheck',code:c});AC=c;try{localStorage.setItem('tarix_ac',c)}catch(e){}document.getElementById('codebar').hidden=true;document.getElementById('acode').value='';AD.users=null;AD.fb=null;AD.ann=null;go({v:'adm'})}catch(e){toast(e.message)}b.disabled=false}
 });
 document.getElementById('acode').addEventListener('keydown',e=>{if(e.key==='Enter')hero.querySelector('[data-g="codeok"]').click()});
 app.addEventListener('input',ev=>{if(ev.target.id==='adq'){const q=ev.target.value.toLowerCase().trim();app.querySelectorAll('.ucard').forEach(c=>c.hidden=!!q&&!c.dataset.key.includes(q))}});
 setInterval(refreshStatus,10*60*1000);
+
+/* ===== Sualların düzəlişi (müəllim rejimi) ===== */
+const EKEY='tarix_ed';let ED=ls.get(EKEY)||{v:'0',list:[]};const ORIG={};
+const clone=o=>JSON.parse(JSON.stringify(o));
+function baseQ(k){const[id,i]=k.split('|');return T[id]&&T[id].t.qs[+i]}
+function setQ(k,obj){const q=baseQ(k);if(!q)return;for(const x in q)delete q[x];Object.assign(q,clone(obj))}
+function applyEdits(){
+ for(const k in ORIG){setQ(k,ORIG[k]);delete ORIG[k]}
+ for(const e of ED.list){const q=baseQ(e.k);if(!q)continue;try{const n=JSON.parse(e.q);ORIG[e.k]=clone(q);setQ(e.k,n)}catch(x){}}
+}
+async function checkEdits(){
+ if(!CFG.ev||CFG.ev===ED.v)return false;
+ try{const r=await api({a:'edits'});ED={v:r.v,list:r.list||[]};ls.set(EKEY,ED);applyEdits();return true}catch(e){return false}
+}
+applyEdits();
+const PRI=k=>({q:0,text:1,o:2,items:2,left:2,right:3,e:9})[k]??5;
+const SECN={table:'Cədvəl',venn:'Diaqram',venn3:'Diaqram',cols:'Sütunlar',cluster:'Qrup',subs:'Alt sual',grid:'Cədvəl',flow:'Sxem',dots:'Nöqtələr',roman:'Bəndlər',lines:'Sətirlər'};
+function leaves(o,p,out){
+ if(typeof o==='string'){out.push([p,o]);return}
+ if(Array.isArray(o)){o.forEach((x,i)=>leaves(x,p.concat(i),out));return}
+ if(o&&typeof o==='object')for(const k in o){if(p.length===0&&['img','t','a','ct'].includes(k))continue;leaves(o[k],p.concat(k),out)}
+}
+function plab(p){const k=p[0],n=p[1];
+ if(p.length===1)return({q:'Sualın şərti',e:'İzah',text:'Mətn'})[k]||k;
+ if(p.length===2&&k==='o')return 'Variant '+L[n];
+ if(p.length===2&&k==='items')return 'Bənd '+(n+1);
+ if(p.length===2&&k==='left')return 'Sol tərəf '+(n+1);
+ if(p.length===2&&k==='right')return 'Sağ tərəf '+LL[n];
+ return (SECN[k]||k)+' · '+p.slice(1).map(x=>typeof x==='number'?x+1:x).join(' · ')}
+function ansField(q){const t=typ(q);
+ if(t==='one')return `<label>Düzgün cavab</label><select data-ans="one">${q.o.map((x,i)=>`<option value="${i}" ${q.a===i?'selected':''}>${L[i]}) ${esc(String(x).slice(0,60))}</option>`).join('')}</select>`;
+ if(t==='multi')return `<label>Düzgün bəndlər</label>${q.items.map((x,i)=>`<label class="chk"><input type="checkbox" data-ans="multi" value="${i}" ${q.a.includes(i)?'checked':''}> ${i+1}. ${esc(String(x).slice(0,70))}</label>`).join('')}`;
+ if(t==='order')return `<label>Düzgün ardıcıllıq (bəndlərin nömrələri, məs.: 1-4-3-2)</label><input data-ans="order" value="${q.a.map(x=>x+1).join('-')}">`;
+ if(t==='match')return `<label>Düzgün uyğunluq (məs.: 1-a,b; 2-c; 3-d,e)</label><input data-ans="match" value="${q.a.map((r,i)=>`${i+1}-${sortN(r).map(k=>LL[k]).join(',')}`).join('; ')}">`;
+ return '<p class="note">Bu sual açıq tiplidir – cavab nümunələri yuxarıdakı mətn sahələrindədir.</p>'}
+function edView(){
+ const k=view.key,q=baseQ(k);if(!q)return top('Düzəliş','','qedx')+'<div class="empty">Sual tapılmadı.</div>';
+ const L2=[];leaves(q,[],L2);L2.sort((a,b)=>PRI(a[0][0])-PRI(b[0][0]));
+ const[id,i]=k.split('|');const info=T[id];
+ return top('Sualı düzəlt',info.tp.title.replace(/^\d+\.\s*/,'')+' · '+info.t.title+' · sual '+(+i+1),'qedx')+
+ `<div class="gate edf">${q.img?`<img src="${q.img}" alt="" style="max-width:100%;border-radius:10px;margin-bottom:6px"><p class="note">Şəkil dəyişdirilmir.</p>`:''}
+ ${L2.map(([p,v])=>`<label>${esc(plab(p))}</label><textarea data-p='${JSON.stringify(p)}' rows="${Math.min(10,Math.max(2,Math.ceil(v.length/30)+1+(v.split("\n").length-1)))}">${esc(v)}</textarea>`).join('')}
+ ${ansField(q)}<div class="err" id="ed-e"></div>
+ <button class="gbtn" data-a="qsave">💾 Yadda saxla</button>
+ ${ORIG[k]?'<button class="gbtn ghost" data-a="qreset">↺ Əslinə qaytar</button>':''}
+ <button class="gbtn ghost" data-a="qedx">Ləğv et</button></div>`}
+function readAns(q){const t=typ(q),f=app.querySelector('[data-ans]');
+ if(t==='one')return +f.value;
+ if(t==='multi'){const v=[...app.querySelectorAll('[data-ans=multi]:checked')].map(x=>+x.value);if(!v.length)throw new Error('Ən azı bir düzgün bənd seçin');return v}
+ if(t==='order'){const v=(f.value.match(/\d+/g)||[]).map(x=>+x-1);const n=q.items.length;if(v.length!==n||!same(sortN(v),[...Array(n).keys()]))throw new Error('Ardıcıllıqda 1-dən '+n+'-ə qədər bütün nömrələr bir dəfə yazılmalıdır');return v}
+ if(t==='match'){const r=q.left.map(()=>[]);let cur=-1;for(const m of f.value.toLowerCase().matchAll(/(\d+)|([a-z])/g)){if(m[1])cur=+m[1]-1;else{const j=LL.indexOf(m[2]);if(r[cur]&&j>=0&&j<q.right.length&&!r[cur].includes(j))r[cur].push(j)}}
+  if(r.some(x=>!x.length))throw new Error('Hər sol tərəf üçün ən azı bir hərf yazın');return r.map(sortN)}
+ return q.a}
+function syncCtx(k){if(!ctx)return;ctx.items.forEach(it=>{if(it.id+'|'+it.i!==k)return;const b=baseQ(k);if(it.q!==b)it.q=Object.assign({},b,{t:'code',ct:typ(b)})})}
+async function edHandle(a,d,b){
+ if(a==='qed'){const it=ctx.items[ctx.i];go({v:'qed',key:it.id+'|'+it.i});return}
+ if(a==='qedx'){view={v:'run'};render();return}
+ const k=view.key,q=baseQ(k),e=document.getElementById('ed-e');
+ if(a==='qsave'){let n;try{n=clone(q);app.querySelectorAll('textarea[data-p]').forEach(t=>{const p=JSON.parse(t.dataset.p);let o=n;for(let j=0;j<p.length-1;j++)o=o[p[j]];o[p[p.length-1]]=t.value});n.a=readAns(q);
+   if(!String(n.q||'').trim())throw new Error('Sualın şərti boş ola bilməz')}catch(x){e.textContent=x.message;return}
+  b.disabled=true;b.textContent='Yadda saxlanılır…';
+  try{const r=await api({a:'qEdit',code:AC,key:k,q:JSON.stringify(n)});
+   if(!ORIG[k])ORIG[k]=clone(q);setQ(k,n);ED.list=ED.list.filter(x=>x.k!==k).concat([{k,q:JSON.stringify(n)}]);ED.v=r.v;ls.set(EKEY,ED);syncCtx(k);
+   toast('Yadda saxlanıldı – bütün şagirdlərdə yenilənəcək');view={v:'run'};render()}catch(x){e.textContent=x.message;b.disabled=false;b.textContent='💾 Yadda saxla'}
+  return}
+ if(a==='qreset'){const r0=await modal('Əslinə qaytar','<p>Bu sual ilkin vəziyyətinə qaytarılsın?</p>',[{t:'Xeyr',v:0},{t:'Bəli',v:1,p:1}]);if(!r0.k)return;
+  try{const r=await api({a:'qReset',code:AC,key:k});setQ(k,ORIG[k]);delete ORIG[k];ED.list=ED.list.filter(x=>x.k!==k);ED.v=r.v;ls.set(EKEY,ED);syncCtx(k);toast('Əslinə qaytarıldı');view={v:'run'};render()}catch(x){toast(x.message)}}
+}
 
 render();refreshStatus();
 
