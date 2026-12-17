@@ -173,6 +173,11 @@ button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 
 a.row{text-decoration:none;color:var(--ink)}
 a.row .tx span{color:var(--mut)}
+
+.tcard .tg .sbj{color:#111;font-weight:900}
+:root[data-theme=dark] .tcard .tg .sbj{color:#fff}
+
+.tcard .tg{display:block;min-height:0}
 </style>
 <header class="top2" id="hero"><div class="hin">
 <div class="hl"><div class="capr"><svg viewBox="0 0 64 44" fill="none" stroke="#FFD27A" stroke-width="2.6" stroke-linejoin="round" aria-hidden="true"><path d="M32 4 2 16l30 12 30-12z" fill="rgba(255,210,122,.15)"/><path d="M14 21v11c0 4 8 8 18 8s18-4 18-8V21"/><path d="M58 17v13"/><circle cx="58" cy="32" r="2.4" fill="#FFD27A"/></svg><i></i></div><h1 class="brand" data-g="home">Azərbaycan və<span class="gd">Dünya Tarixi</span></h1></div>
@@ -861,7 +866,7 @@ function booksView(){
 const appsList=()=>(CFG.apps&&CFG.apps.length)?CFG.apps:DEF_APPS;
 function teachersHtml(){
  return `<section class="tc2">${TEACH.map((t,i)=>`<article class="tcard"><div class="ph"><img src="${t.img}" alt="${esc(t.nm)}" loading="lazy"><div class="wn">${esc(t.nm)}</div></div>
- <div class="tg">${t.tg}</div><div class="soc">${t.soc.map(([k,u])=>`<a class="s-${k}" href="${u}" target="_blank" rel="noopener" title="${SOCN[k]}" aria-label="${esc(t.nm)} — ${SOCN[k]}">${ICS[k]}</a>`).join('')}</div>
+ <div class="tg">${t.tg.replace(/ – (.+)$/,' – <span class="sbj">$1</span>')}</div><div class="soc">${t.soc.map(([k,u])=>`<a class="s-${k}" href="${u}" target="_blank" rel="noopener" title="${SOCN[k]}" aria-label="${esc(t.nm)} — ${SOCN[k]}">${ICS[k]}</a>`).join('')}</div>
  <button class="abt2" data-a="about" data-i="${i}">ℹ️ Müəllif haqqında</button></article>`).join('')}</section>`;
 }
 /* dialoq pəncərəsi */
@@ -909,7 +914,7 @@ function newHome(){
  ${tile('data-a="chr"','','⏳','Xronologiya','Tarix kartları · lent · sıra')}
  ${tile('data-a="mis"','bad','✕','Səhvlərim',m?'Səhvlərini yenidən işlə':'Hələ səhvin yoxdur',m?`<span class="pill">${m}</span>`:'')}
  ${tile('data-a="top5"','t5t','🏆','Top 5','Həftənin ən yaxşıları')}
- ${tile('data-a="soon" data-t="My Library"','wide libt','📚','My Library','Mənim kitabxanam · hazırlanır')}
+ ${tile('data-a="soon" data-t="Mənim kitabxanam"','wide libt','📚','Mənim kitabxanam','Azərbaycan dilində kitablar · hazırlanır')}
  ${tile('data-a="apps"','wide appt','🔗','Digər tətbiqlərimiz',ap.length+' tətbiq · toxun və keç')}
  </div><div class="duo"><button data-a="fb">✍️ Təklif və rəylər</button><button data-a="books">📚 Kitablarımız</button></div>`;
 }
