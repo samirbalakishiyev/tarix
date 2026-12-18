@@ -178,6 +178,8 @@ a.row .tx span{color:var(--mut)}
 :root[data-theme=dark] .tcard .tg .sbj{color:#fff}
 
 .tcard .tg{display:block;min-height:0}
+
+.linkt{background:linear-gradient(135deg,#123d5c,#1f5f8b);color:#fff;border-color:#123d5c}.linkt small{color:#cfe6f7}.linkt .ic2{background:#fff;color:#1f5f8b}
 </style>
 <header class="top2" id="hero"><div class="hin">
 <div class="hl"><div class="capr"><svg viewBox="0 0 64 44" fill="none" stroke="#FFD27A" stroke-width="2.6" stroke-linejoin="round" aria-hidden="true"><path d="M32 4 2 16l30 12 30-12z" fill="rgba(255,210,122,.15)"/><path d="M14 21v11c0 4 8 8 18 8s18-4 18-8V21"/><path d="M58 17v13"/><circle cx="58" cy="32" r="2.4" fill="#FFD27A"/></svg><i></i></div><h1 class="brand" data-g="home">Azərbaycan və<span class="gd">Dünya Tarixi</span></h1></div>
@@ -735,7 +737,7 @@ function render(){
  if(!AC&&!U&&v!=='adm'){app.innerHTML=regView();return}
  if(!isOpen()){app.innerHTML=lockView();return}
  if(v==='adm'&&!AC){view={v:'home'};return render()}
- const X=v==='qed'?(AC?edView():''):v==='adm'?admView():v==='top5'?top5View():v==='apps'?appsView():v==='books'?booksView():v==='soon'?soonView(view.t):v==='fb'?fbView():null;
+ const X=v==='qed'?(AC?edView():''):v==='adm'?admView():v==='top5'?top5View():v==='apps'?appsView():v==='links'?linksView():v==='books'?booksView():v==='soon'?soonView(view.t):v==='fb'?fbView():null;
  if(X!=null){app.innerHTML=X;return}
  app.innerHTML=v==='kart'?kartHome():v==='kplay'?kPlay():v==='eras'?eras():v==='sx'?sxHome():v==='sxu'?sxU():v==='sxm'?sxM():v==='sxms'?sxMs(view.s):v==='sxmt'?sxMt(view.s,view.j):v==='home'?home():v==='sec'?sec(view.s):v==='topic'?topic(view.s,view.i):v==='run'?run():v==='mis'?mis():v==='chr'?chr():v==='lent'?lent():v==='pair'?pair():order();
  if(AC&&v==='run'&&ctx&&!ctx.done){const qc=app.querySelector('.qc'),it=ctx.items[ctx.i];if(qc)qc.insertAdjacentHTML('beforeend',`<button class="edb" data-a="qed">✏️ Düzəliş et${ORIG[it.id+'|'+it.i]?' <span class="edtag">(düzəldilib)</span>':''}</button>`)}
@@ -792,7 +794,7 @@ app.addEventListener('click',ev=>{
  else if(a==='cnext'){cg=null;render()}
 });
 app.addEventListener('input',ev=>{const t=ev.target;if(t.dataset&&t.dataset.code&&ctx){ctx.tmp[ctx.i]=t.value;return}if(t.dataset&&t.dataset.w!=null&&ctx&&ctx.tmp[ctx.i])ctx.tmp[ctx.i][+t.dataset.w]=t.value});
-const XA=new Set(['qed','qedx','qsave','qreset','adexit','books','bkimg','about','top5','apps','soon','fb','annok','reg','recheck','fbsend','admout','adtab','adf','adre','adcsv','adpay','adend','adunpay','adblock','adteach','addev','addevr','adedit','addel','fbread','fbdel','anpost','anedit','anrep','anoff','andel','apadd','apdel']);
+const XA=new Set(['qed','qedx','qsave','qreset','adexit','books','bkimg','about','top5','apps','soon','fb','annok','reg','recheck','fbsend','admout','adtab','adf','adre','adcsv','adpay','adend','adunpay','adblock','adteach','addev','addevr','adedit','addel','fbread','fbdel','anpost','anedit','anrep','anoff','andel','apadd','lkadd','links','apdel']);
 
 /* ===== Qeydiyyat, abunə, Top 5, elan, müəllim paneli (Google Sheet + Apps Script) ===== */
 const API_URL='https://script.google.com/macros/s/AKfycbwYzRKpSmdn_oqhSZhQqnZjFvgXxQytkzraBr_QJEXuaOUV5UizihqAirzWYxNcyxiLeg/exec';
@@ -863,7 +865,11 @@ function booksView(){
  <span class="bg">${esc(b.g)}</span><span class="bt">${esc(b.t)}</span><span class="bf">${esc(b.f)}</span>
  <a class="border" href="https://wa.me/${WA_NUM}?text=${encodeURIComponent('Salam! '+b.g+' kitabını sifariş etmək istəyirəm.')}" target="_blank" rel="noopener">${ICS.wa} Sifariş · WhatsApp</a></div>`).join('')}</div>
  <h3 class="bkh" style="margin-top:20px">Anar İsayev</h3><div class="empty">📚 Kitablar tezliklə əlavə olunacaq.</div>`}
-const appsList=()=>(CFG.apps&&CFG.apps.length)?CFG.apps:DEF_APPS;
+const LTAG='#link';const isLink=a=>String(a.desc||'').startsWith(LTAG);
+const realApps=()=>(CFG.apps||[]).filter(a=>!isLink(a));
+const linksList=()=>(CFG.apps||[]).filter(isLink);
+const appsList=()=>realApps().length?realApps():DEF_APPS;
+const fixUrl=u=>/^https?:\/\//i.test(u)?u:'https://'+u;
 function teachersHtml(){
  return `<section class="tc2">${TEACH.map((t,i)=>`<article class="tcard"><div class="ph"><img src="${t.img}" alt="${esc(t.nm)}" loading="lazy"><div class="wn">${esc(t.nm)}</div></div>
  <div class="tg">${t.tg.replace(/ – (.+)$/,' – <span class="sbj">$1</span>')}</div><div class="soc">${t.soc.map(([k,u])=>`<a class="s-${k}" href="${u}" target="_blank" rel="noopener" title="${SOCN[k]}" aria-label="${esc(t.nm)} — ${SOCN[k]}">${ICS[k]}</a>`).join('')}</div>
@@ -919,7 +925,8 @@ function newHome(){
  ${tile('data-a="top5"','t5t','🏆','Top 5','Həftənin ən yaxşıları')}
  ${tile('data-a="soon" data-t="Ödənişli PDF-lər"','wide libt','📄','Ödənişli PDF-lər','Tezliklə')}
  ${tile('data-a="apps"','wide appt','🔗','Digər tətbiqlərimiz',ap.length+' tətbiq · toxun və keç')}
- </div><div class="duo"><button data-a="fb">✍️ Təklif və rəylər</button><button data-a="books">📚 Kitablarımız</button></div>`;
+ </div><div class="duo"><button data-a="fb">✍️ Təklif və rəylər</button><button data-a="books">📚 Kitablarımız</button></div>
+ <button class="tile wide linkt" data-a="links" style="margin-top:10px;width:100%"><span class="ic2">🌐</span><span class="tx2"><b>Maraqlı linklər</b><small>${linksList().length?linksList().length+' link · toxun və aç':'Tezliklə'}</small></span></button>`;
 }
 function top5View(){
  const L=CFG.top||[];const md=['🥇','🥈','🥉','4','5'];
@@ -927,6 +934,7 @@ function top5View(){
  '<p class="note">Siyahı hər həftə (bazar ertəsi) sıfırlanır. Həftə ərzində ən çox düz cavab verən 5 şagird göstərilir.</p>';
 }
 function appsView(){return top('Digər tətbiqlərimiz','Toxun və keç','home')+appsList().map(a=>`<a class="row" href="${esc(a.url)}" target="_blank" rel="noopener"><span class="ic" style="background:#7A2E00">🔗</span><span class="tx"><b>${esc(a.name)}</b><span>${esc(a.desc||a.url)}</span></span><span class="ar">›</span></a>`).join('')}
+function linksView(){const L=linksList();return top('Maraqlı linklər','Faydalı saytlar və materiallar','home')+(L.length?L.map(a=>`<a class="row" href="${esc(a.url)}" target="_blank" rel="noopener"><span class="ic" style="background:#1f5f8b">🌐</span><span class="tx"><b>${esc(a.name)}</b><span>${esc(a.url.replace(/^https?:\/\//,''))}</span></span><span class="ar">›</span></a>`).join(''):'<div class="empty">Hələ link əlavə olunmayıb.</div>')}
 function soonView(t){return top(t,"","home")+(t==="Ödənişli PDF-lər"?`<div class="gate"><h2>Tezliklə…</h2><p>Bu bölmədə ödənişli PDF test kitabları və vəsaitlər yerləşdiriləcək.</p></div>`:`<div class="gate"><h2>Hazırlanır…</h2><p>Bu bölmə tezliklə əlavə olunacaq.</p></div>`)}
 function fbView(){return top('Təklif və rəylər','Fikrini bizə yaz','home')+`<div class="gate"><p>Tətbiq haqqında təklif, rəy və ya tapdığın səhvi yaz. Mesajın müəllimə çatacaq.</p><textarea id="fb-t" placeholder="Mesajınız…"></textarea><div class="err" id="fb-e"></div><button class="gbtn" data-a="fbsend">Göndər</button></div>`}
 /* müəllim paneli */
@@ -944,7 +952,7 @@ async function adLoad(what){
 function admView(){
  const fbN=(AD.fb||[]).filter(x=>!x.read).length;
  let h=top('Müəllim paneli','Azərbaycan və Dünya Tarixi','admout')+`<div class="adm"><p class="note" style="margin:0 0 8px">✏️ Müəllim rejimi açıqdır – hər sualın altında “Düzəliş et” düyməsi görünür. <button class="abt2" data-a="adexit" style="margin:0 0 0 6px">🚪 Çıxış</button></p><div class="tabs">
- ${[['u','👥 İstifadəçilər'],['f','✍️ Rəylər'+(fbN?`<span class="bad2">${fbN}</span>`:'')],['e','📌 Elan'],['t','🔗 Tətbiqlər']].map(([k,t])=>`<button class="${AD.tab===k?'on':''}" data-a="adtab" data-k="${k}">${t}</button>`).join('')}</div>`;
+ ${[['u','👥 İstifadəçilər'],['f','✍️ Rəylər'+(fbN?`<span class="bad2">${fbN}</span>`:'')],['e','📌 Elan'],['t','🔗 Tətbiqlər'],['l','🌐 Linklər']].map(([k,t])=>`<button class="${AD.tab===k?'on':''}" data-a="adtab" data-k="${k}">${t}</button>`).join('')}</div>`;
  if(AD.tab==='u'){
   if(!AD.users){adLoad('u');return h+'<div class="loading">Yüklənir…</div></div>'}
   const c={all:AD.users.length,sinaq:0,odenis:0,blok:0,muellim:0};AD.users.forEach(u=>{if(c[u.status]!=null)c[u.status]++});
@@ -980,9 +988,13 @@ function admView(){
   const old=AD.ann.filter(x=>!x.active);
   h+=`<p class="grp">Köhnə elanlar (${old.length})</p>`+(old.length?old.map(x=>`<div class="arch"><p>${fmt(x.text)}</p><small>${dtt(x.t)}</small><div class="ub"><button class="pay" data-a="anrep" data-id="${esc(x.id)}">↻ Yenidən yayımla</button><button class="red" data-a="andel" data-id="${esc(x.id)}">🗑 Sil</button></div></div>`).join(''):'<div class="empty">Köhnə elan yoxdur.</div>');
   h+='<p class="note">Şagird “Elanı oxudum” basanda elan yalnız onun ekranından itir. Yeni elan yazanda köhnəsi bu siyahıda qalır.</p>';
+ }else if(AD.tab==='l'){
+  h+=`<div class="gate" style="margin:0 0 12px"><label style="margin-top:0">Linkin adı</label><input id="lk-n" placeholder="Məs.: Tarix dərsi — YouTube"><label>Link</label><input id="lk-u" placeholder="https://…" inputmode="url"><button class="gbtn" data-a="lkadd">+ Link əlavə et</button></div>`;
+  const L=linksList();
+  h+=`<p class="grp">Maraqlı linklər (${L.length})</p>`+(L.length?L.map(a=>`<div class="arch"><p><b>${esc(a.name)}</b></p><small>${esc(a.url)}</small><div class="ub"><a href="${esc(a.url)}" target="_blank" rel="noopener">Aç</a><button class="red" data-a="apdel" data-id="${esc(a.id)}">🗑 Sil</button></div></div>`).join(''):'<div class="empty">Hələ link yoxdur.</div>')+'<p class="note">Əlavə etdiyiniz linklər ana səhifədəki “Maraqlı linklər” blokunda alt-alta görünür.</p>';
  }else{
   h+=`<div class="gate" style="margin:0 0 12px"><label style="margin-top:0">Tətbiqin adı</label><input id="ap-n" placeholder="Məs.: MİQ və Sertifikasiya Hazırlığı"><label>Link</label><input id="ap-u" placeholder="https://…"><label>Qısa təsvir (istəyə görə)</label><input id="ap-d"><button class="gbtn" data-a="apadd">+ Tətbiq əlavə et</button></div>`;
-  const L=CFG.apps||[];
+  const L=realApps();
   h+=(L.length?L.map(a=>`<div class="arch"><p><b>${esc(a.name)}</b></p><small>${esc(a.url)}</small><div class="ub"><a href="${esc(a.url)}" target="_blank" rel="noopener">Aç</a><button class="red" data-a="apdel" data-id="${esc(a.id)}">🗑 Sil</button></div></div>`).join(''):'<div class="empty">Siyahı boşdur – şagirdlərə standart olaraq MİQ tətbiqi göstərilir.</div>');
  }
  return h+'</div>';
@@ -992,6 +1004,7 @@ async function handleExtra(a,d,b){
  if(a==='about'){const t=TEACH[+d.i];await modal(esc(t.nm),`<div class="auinfo">${t.about}</div>`,[{t:'Bağla',v:1,p:1}]);return true}
  if(a==='top5'){go({v:'top5'});refreshStatus();return true}
  if(a==='apps'){go({v:'apps'});return true}
+ if(a==='links'){go({v:'links'});refreshStatus();return true}
  if(a==='soon'){go({v:'soon',t:d.t});return true}
  if(a==='books'){go({v:'books'});return true}
  if(a==='bkimg'){const l=document.createElement('div');l.className='lbx';l.innerHTML=`<img src="${BOOKS[+d.i].img}" alt="">`;l.onclick=()=>l.remove();document.body.appendChild(l);return true}
@@ -1036,6 +1049,7 @@ async function handleExtra(a,d,b){
  if(a==='anoff'){await adAct({a:'annOff'},'Elan dayandırıldı');AD.ann=null;adLoad('t');render();return true}
  if(a==='andel'){const r=await modal('Sil','<p>Elan arxivdən silinsin?</p>',[{t:'Xeyr',v:0},{t:'Sil',v:1,p:1}]);if(r.k){await adAct({a:'annDel',id:d.id},'Silindi');AD.ann=null;render()}return true}
  if(a==='apadd'){const n=document.getElementById('ap-n').value.trim(),u=document.getElementById('ap-u').value.trim(),ds=document.getElementById('ap-d').value.trim();if(!n||!u){toast('Ad və link yazın');return true}await adAct({a:'appAdd',name:n,url:u,desc:ds},'Əlavə edildi');await adLoad('t');return true}
+ if(a==='lkadd'){const n=document.getElementById('lk-n').value.trim();let u=document.getElementById('lk-u').value.trim();if(!n||!u){toast('Ad və link yazın');return true}u=fixUrl(u);await adAct({a:'appAdd',name:n,url:u,desc:LTAG},'Link əlavə edildi');await adLoad('t');return true}
  if(a==='apdel'){const r=await modal('Sil','<p>Tətbiq siyahıdan silinsin?</p>',[{t:'Xeyr',v:0},{t:'Sil',v:1,p:1}]);if(r.k){await adAct({a:'appDel',id:d.id},'Silindi');await adLoad('t')}return true}
  return false;
 }
