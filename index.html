@@ -894,9 +894,10 @@ function lockView(){
  <a class="gbtn wa" href="https://wa.me/${WA_NUM}?text=${encodeURIComponent(msg)}" target="_blank" rel="noopener">${bl?'WhatsApp ilə yaz':'Davam et'}</a>
  <button class="gbtn ghost" data-a="recheck">Ödəniş etmişəm – yenidən yoxla</button></div>`+teachersHtml();
 }
+const fmt=x=>esc(x).replace(/\*([^*\n]+)\*/g,'<b>$1</b>').replace(/(^|[\s(])_([^_\n]+)_(?=$|[\s.,!?)])/g,'$1<i>$2</i>');
 function annHtml(){
  const a=CFG.ann;if(!a)return '';const rd=ls.get(AKEY)||[];if(rd.includes(a.id))return '';
- return `<div class="ann"><b>📢 Elan</b><p>${esc(a.text)}</p><button data-a="annok" data-id="${esc(a.id)}">Elanı oxudum</button></div>`;
+ return `<div class="ann"><b>📢 Elan</b><p>${fmt(a.text)}</p><button data-a="annok" data-id="${esc(a.id)}">Elanı oxudum</button></div>`;
 }
 function trialHtml(){
  if(!U||AC||U.teacher)return '';
@@ -977,7 +978,7 @@ function admView(){
   if(act)h+=`<p class="grp">Hazırda görünən elan</p><div class="gate" style="margin:0 0 12px;border-color:#C2560C"><label style="margin-top:0">Aktiv elanın mətni (düzəliş edib yadda saxlayın)</label><textarea id="an-e">${esc(act.text)}</textarea><small style="color:var(--mut)">${dtt(act.t)}</small><button class="gbtn" data-a="anedit" data-id="${esc(act.id)}">💾 Dəyişikliyi yadda saxla</button><button class="gbtn ghost" data-a="anoff">⏸ Elanı dayandır</button></div>`;
   h+=`<div class="gate" style="margin:0 0 12px"><label style="margin-top:0">${act?'Yeni elan (köhnəsi arxivə düşəcək)':'Yeni elan'}</label><textarea id="an-t" placeholder="Elanın mətni…"></textarea><button class="gbtn" data-a="anpost">📢 Elanı yayımla</button></div>`;
   const old=AD.ann.filter(x=>!x.active);
-  h+=`<p class="grp">Köhnə elanlar (${old.length})</p>`+(old.length?old.map(x=>`<div class="arch"><p>${esc(x.text)}</p><small>${dtt(x.t)}</small><div class="ub"><button class="pay" data-a="anrep" data-id="${esc(x.id)}">↻ Yenidən yayımla</button><button class="red" data-a="andel" data-id="${esc(x.id)}">🗑 Sil</button></div></div>`).join(''):'<div class="empty">Köhnə elan yoxdur.</div>');
+  h+=`<p class="grp">Köhnə elanlar (${old.length})</p>`+(old.length?old.map(x=>`<div class="arch"><p>${fmt(x.text)}</p><small>${dtt(x.t)}</small><div class="ub"><button class="pay" data-a="anrep" data-id="${esc(x.id)}">↻ Yenidən yayımla</button><button class="red" data-a="andel" data-id="${esc(x.id)}">🗑 Sil</button></div></div>`).join(''):'<div class="empty">Köhnə elan yoxdur.</div>');
   h+='<p class="note">Şagird “Elanı oxudum” basanda elan yalnız onun ekranından itir. Yeni elan yazanda köhnəsi bu siyahıda qalır.</p>';
  }else{
   h+=`<div class="gate" style="margin:0 0 12px"><label style="margin-top:0">Tətbiqin adı</label><input id="ap-n" placeholder="Məs.: MİQ və Sertifikasiya Hazırlığı"><label>Link</label><input id="ap-u" placeholder="https://…"><label>Qısa təsvir (istəyə görə)</label><input id="ap-d"><button class="gbtn" data-a="apadd">+ Tətbiq əlavə et</button></div>`;
