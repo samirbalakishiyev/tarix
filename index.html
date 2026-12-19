@@ -180,6 +180,14 @@ a.row .tx span{color:var(--mut)}
 .tcard .tg{display:block;min-height:0}
 
 .linkt{background:linear-gradient(135deg,#8f0000,#d41414);color:#fff;border-color:#8f0000}.linkt small{color:#ffd6d6}.linkt .ic2{background:#FF0000;color:#fff;border-radius:14px;box-shadow:0 0 0 3px #fff}
+
+.fbb{margin-top:10px}
+.tile{padding:11px 10px;gap:10px;border-radius:15px}
+.tile .ic2{width:40px;height:40px;border-radius:11px;font-size:18px}
+.tile b{font-size:.95rem}
+.tile small{font-size:.76rem}
+.tile.bkt .ic2{background:#2E5E4E;color:#fff}
+.tiles{gap:9px}
 .factt{background:linear-gradient(135deg,#2b1a4d,#5b3a8f);color:#fff;border-color:#2b1a4d}.factt small{color:#e4d8ff}.factt .ic2{background:#FFD54F;color:#2b1a4d;font-size:24px}
 .scard{display:flex;gap:14px;width:100%;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:10px;margin-bottom:12px;cursor:pointer;color:var(--ink);box-shadow:0 4px 14px rgb(0 0 0/.06)}
 .sci{position:relative;flex:none;width:120px;height:120px;border-radius:14px;overflow:hidden}
@@ -234,7 +242,7 @@ body.story #hero,body.story .foot{display:none}
 :root[data-theme=dark] .cmp{background:#2a251f;border-color:#3d342a}:root[data-theme=dark] .cmp b{color:#FFC98A}
 </style>
 <header class="top2" id="hero"><div class="hin">
-<div class="hl"><div class="capr"><svg viewBox="0 0 64 44" fill="none" stroke="#FFD27A" stroke-width="2.6" stroke-linejoin="round" aria-hidden="true"><path d="M32 4 2 16l30 12 30-12z" fill="rgba(255,210,122,.15)"/><path d="M14 21v11c0 4 8 8 18 8s18-4 18-8V21"/><path d="M58 17v13"/><circle cx="58" cy="32" r="2.4" fill="#FFD27A"/></svg><i></i></div><h1 class="brand" data-g="home">Azərbaycan və<span class="gd">Dünya Tarixi</span></h1></div>
+<div class="hl"><div class="capr"><svg viewBox="0 0 64 44" fill="none" stroke="#FFD27A" stroke-width="2.6" stroke-linejoin="round" aria-hidden="true"><path d="M32 4 2 16l30 12 30-12z" fill="rgba(255,210,122,.15)"/><path d="M14 21v11c0 4 8 8 18 8s18-4 18-8V21"/><path d="M58 17v13"/><circle cx="58" cy="32" r="2.4" fill="#FFD27A"/></svg><i></i></div><h1 class="brand" data-g="home">Azərbaycan və<span class="gd">Dünya Tarixi</span></h1><button class="lnkb fbb" data-g="fb">✍️ Təklif və rəylər</button></div>
 <div class="hr"><div class="hbtns"><button class="homeb" data-g="home" aria-label="Ana səhifə"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M3 11 12 3l9 8"/><path d="M5 10v10h5v-6h4v6h5V10"/></svg></button><button class="logo" data-g="logo" aria-label="S&amp;A">S&amp;A</button></div>
 <p class="hsub">Tətbiq <b>Samir Balakişiyev</b> tərəfindən <b>Anar İsayevin</b> testləri əsasında hazırlanıb</p>
 <button class="lnkb" data-g="copy">🔗 Tətbiqin linki</button></div></div>
@@ -1082,9 +1090,10 @@ function newHome(){
  ${tile('data-a="chr"','','⏳','Xronologiya','Tarix kartları · lent · sıra')}
  ${tile('data-a="mis"','bad','✕','Səhvlərim',m?'Səhvlərini yenidən işlə':'Hələ səhvin yoxdur',m?`<span class="pill">${m}</span>`:'')}
  ${tile('data-a="top5"','t5t','🏆','Top 5','Həftənin ən yaxşıları')}
- ${tile('data-a="soon" data-t="Ödənişli PDF-lər"','wide libt','📄','Ödənişli PDF-lər','Tezliklə')}
+ ${tile('data-a="books"','bkt','📚','Kitablarımız',BOOKS.length+' kitab · sifariş et')}
+ ${tile('data-a="soon" data-t="Ödənişli PDF-lər"','libt','📄','Ödənişli PDF-lər','Tezliklə')}
  ${tile('data-a="apps"','wide appt','🔗','Digər tətbiqlərimiz',ap.length+' tətbiq · toxun və keç')}
- </div><div class="duo"><button data-a="fb">✍️ Təklif və rəylər</button><button data-a="books">📚 Kitablarımız</button></div>
+ </div>
  <button class="tile wide factt" data-a="facts" style="margin-top:10px;width:100%"><span class="ic2">💡</span><span class="tx2"><b>Bunu bilirdinmi?</b><small>Tarixin inanılmaz, amma gerçək hadisələri · ${STORIES.length} hekayə</small></span></button>
  <button class="tile wide linkt" data-a="links" style="margin-top:10px;width:100%"><span class="ic2"><svg viewBox="0 0 24 24" width="26" height="26" fill="#fff"><path d="M8 5.5v13l11-6.5z"/></svg></span><span class="tx2"><b>Tarixi videolarla öyrən</b><small>${linksList().length?linksList().length+' video · toxun və izlə':'Tezliklə'}</small></span></button>`;
 }
@@ -1223,6 +1232,7 @@ const hero=document.getElementById('hero');
 hero.addEventListener('click',async ev=>{
  const b=ev.target.closest('[data-g]');if(!b)return;const g=b.dataset.g;
  if(g==='home')go({v:'home'});
+ else if(g==='fb')go({v:'fb'});
  else if(g==='copy'){const u=location.href.split('#')[0].split('?')[0];try{await navigator.clipboard.writeText(u);toast('Link kopyalandı')}catch(e){prompt('Linki kopyalayın:',u)}}
  else if(g==='logo'){if(AC){go({v:'adm'});return}const cb=document.getElementById('codebar');cb.hidden=!cb.hidden;if(!cb.hidden)document.getElementById('acode').focus()}
  else if(g==='codeok'){const c=document.getElementById('acode').value.trim();if(!c)return;b.disabled=true;
