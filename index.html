@@ -180,6 +180,55 @@ a.row .tx span{color:var(--mut)}
 .tcard .tg{display:block;min-height:0}
 
 .linkt{background:linear-gradient(135deg,#8f0000,#d41414);color:#fff;border-color:#8f0000}.linkt small{color:#ffd6d6}.linkt .ic2{background:#FF0000;color:#fff;border-radius:14px;box-shadow:0 0 0 3px #fff}
+.factt{background:linear-gradient(135deg,#2b1a4d,#5b3a8f);color:#fff;border-color:#2b1a4d}.factt small{color:#e4d8ff}.factt .ic2{background:#FFD54F;color:#2b1a4d;font-size:24px}
+.scard{display:flex;gap:14px;width:100%;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:10px;margin-bottom:12px;cursor:pointer;color:var(--ink);box-shadow:0 4px 14px rgb(0 0 0/.06)}
+.sci{position:relative;flex:none;width:120px;height:120px;border-radius:14px;overflow:hidden}
+.sci img{width:100%;height:100%;object-fit:cover;display:block}
+.sci em{position:absolute;left:6px;bottom:6px;font:700 11px "Noto Sans";font-style:normal;background:rgba(0,0,0,.6);color:#fff;padding:2px 7px;border-radius:8px}
+.sct{min-width:0;display:flex;flex-direction:column;gap:4px}
+.sct small{font:800 .72rem "Noto Sans";color:#C2560C;text-transform:uppercase;letter-spacing:.03em}
+.sct b{font:800 1.08rem/1.25 "Noto Sans"}
+.sct span{font-size:.86rem;line-height:1.35;color:var(--mut);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.sct i{font-style:normal;font:700 .82rem "Noto Sans";color:#5b3a8f;margin-top:auto}
+body.story #hero,body.story .foot{display:none}
+.sbook{position:fixed;inset:0;z-index:60;background:#FBF6EC;color:#2a2117;display:flex;flex-direction:column}
+:root[data-theme=dark] .sbook{background:#1d1a16;color:#f1e9dc}
+.sbar{display:flex;align-items:center;gap:10px;padding:10px 12px;border-bottom:1px solid rgba(0,0,0,.08)}
+.sx{flex:none;width:40px;height:40px;border-radius:12px;border:1px solid rgba(0,0,0,.15);background:transparent;color:inherit;font-size:18px;cursor:pointer}
+.sbt{flex:1;min-width:0}.sbt small{display:block;font:700 .7rem "Noto Sans";color:#C2560C;text-transform:uppercase}.sbt b{display:block;font:800 .95rem "Noto Sans";white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.snum{font:700 .85rem "Noto Sans";color:#8a7a66}
+.sprog{height:4px;background:rgba(0,0,0,.08)}.sprog i{display:block;height:100%;background:#C2560C;transition:width .3s}
+.spages{flex:1;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.spages::-webkit-scrollbar{display:none}
+.spage{flex:none;width:100%;scroll-snap-align:start;overflow-y:auto;padding:16px 18px 24px}
+.spage figure{margin:0 0 14px}
+.spage figure img{width:100%;border-radius:16px;display:block;box-shadow:0 8px 24px rgba(0,0,0,.18);aspect-ratio:3/2;object-fit:cover}
+.spage figure.sv svg{width:100%;height:auto;display:block;border-radius:16px;font-family:"Noto Sans",sans-serif}
+.spage figcaption{font-size:.8rem;line-height:1.35;color:#8a7a66;margin-top:7px;font-style:italic}
+.sbig{font-size:64px;text-align:center;margin:18px 0 6px}
+.stx{max-width:640px;margin:0 auto}
+.stx .kick{display:block;font:800 .8rem "Noto Sans";color:#C2560C;letter-spacing:.05em;margin-bottom:4px}
+.stx h2{font:800 1.6rem/1.2 "Noto Serif",Georgia,serif;margin:0 0 12px;color:#3A1500}
+:root[data-theme=dark] .stx h2{color:#FFC98A}
+.stx p{font-size:1.2rem;line-height:1.65;margin:0 0 12px}
+.stx .lead{font-size:1.25rem;color:#6b5843}
+.goal{background:#fff;border:1px solid #ecdcc4;border-left:6px solid #C2560C;border-radius:14px;padding:12px 14px;margin-bottom:10px;font-size:1.1rem;line-height:1.5}
+:root[data-theme=dark] .goal{background:#2a251f;border-color:#3d342a}
+.goal b{display:block;font:800 1.1rem "Noto Sans";margin-bottom:2px}
+.think{background:#FFF3D6;border:1.5px solid #F2B33D;border-radius:14px;padding:12px 14px;font-size:1.1rem;line-height:1.5;color:#3A2A00}
+.stat{display:flex;flex-direction:column;background:#123d38;color:#fff;border-radius:16px;padding:14px 18px;margin-bottom:12px;font-size:.9rem}
+.stat b{font:900 2.2rem "Noto Sans";color:#FFD27A!important}
+.sbook .stat{color:#fff!important}
+.stl{display:flex;justify-content:space-between;gap:8px;margin:6px 0 18px;position:relative}
+.stl:before{content:"";position:absolute;left:8%;right:8%;top:14px;height:3px;background:#C2560C;opacity:.5}
+.stl div{position:relative;flex:1;text-align:center;font-size:.9rem;line-height:1.3}
+.stl b{display:block;width:fit-content;margin:0 auto 6px;background:#C2560C;color:#fff;border-radius:999px;padding:4px 12px;font:800 1rem "Noto Sans"}
+.src{font-size:.82rem!important;line-height:1.45!important;color:#8a7a66}
+.snav{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 14px calc(10px + env(safe-area-inset-bottom));border-top:1px solid rgba(0,0,0,.08)}
+.snav button{width:56px;height:48px;border-radius:14px;border:0;background:#C2560C;color:#fff;font:800 30px/1 "Noto Sans";cursor:pointer}
+.snav button:disabled{opacity:.3}
+.sdots{display:flex;gap:6px;flex-wrap:wrap;justify-content:center}.sdots i{width:8px;height:8px;border-radius:50%;background:#d8c8b0}.sdots i.on{background:#C2560C;width:20px;border-radius:4px}
+.shint{position:absolute;left:0;right:0;bottom:84px;text-align:center;font:700 .85rem "Noto Sans";color:#C2560C;transition:opacity .4s;pointer-events:none}
 </style>
 <header class="top2" id="hero"><div class="hin">
 <div class="hl"><div class="capr"><svg viewBox="0 0 64 44" fill="none" stroke="#FFD27A" stroke-width="2.6" stroke-linejoin="round" aria-hidden="true"><path d="M32 4 2 16l30 12 30-12z" fill="rgba(255,210,122,.15)"/><path d="M14 21v11c0 4 8 8 18 8s18-4 18-8V21"/><path d="M58 17v13"/><circle cx="58" cy="32" r="2.4" fill="#FFD27A"/></svg><i></i></div><h1 class="brand" data-g="home">Azərbaycan və<span class="gd">Dünya Tarixi</span></h1></div>
@@ -737,8 +786,9 @@ function render(){
  if(!AC&&!U&&v!=='adm'){app.innerHTML=regView();return}
  if(!isOpen()){app.innerHTML=lockView();return}
  if(v==='adm'&&!AC){view={v:'home'};return render()}
- const X=v==='qed'?(AC?edView():''):v==='adm'?admView():v==='top5'?top5View():v==='apps'?appsView():v==='links'?linksView():v==='books'?booksView():v==='soon'?soonView(view.t):v==='fb'?fbView():null;
- if(X!=null){app.innerHTML=X;return}
+ const X=v==='qed'?(AC?edView():''):v==='adm'?admView():v==='top5'?top5View():v==='apps'?appsView():v==='facts'?factsView():v==='story'?storyView():v==='links'?linksView():v==='books'?booksView():v==='soon'?soonView(view.t):v==='fb'?fbView():null;
+ document.body.classList.toggle('story',v==='story');
+ if(X!=null){app.innerHTML=X;if(v==='story')storyWire();return}
  app.innerHTML=v==='kart'?kartHome():v==='kplay'?kPlay():v==='eras'?eras():v==='sx'?sxHome():v==='sxu'?sxU():v==='sxm'?sxM():v==='sxms'?sxMs(view.s):v==='sxmt'?sxMt(view.s,view.j):v==='home'?home():v==='sec'?sec(view.s):v==='topic'?topic(view.s,view.i):v==='run'?run():v==='mis'?mis():v==='chr'?chr():v==='lent'?lent():v==='pair'?pair():order();
  if(AC&&v==='run'&&ctx&&!ctx.done){const qc=app.querySelector('.qc'),it=ctx.items[ctx.i];if(qc)qc.insertAdjacentHTML('beforeend',`<button class="edb" data-a="qed">✏️ Düzəliş et${ORIG[it.id+'|'+it.i]?' <span class="edtag">(düzəldilib)</span>':''}</button>`)}
  const c=document.querySelector('#nav .cur');if(c)c.scrollIntoView({block:'nearest',inline:'center'});
@@ -794,7 +844,62 @@ app.addEventListener('click',ev=>{
  else if(a==='cnext'){cg=null;render()}
 });
 app.addEventListener('input',ev=>{const t=ev.target;if(t.dataset&&t.dataset.code&&ctx){ctx.tmp[ctx.i]=t.value;return}if(t.dataset&&t.dataset.w!=null&&ctx&&ctx.tmp[ctx.i])ctx.tmp[ctx.i][+t.dataset.w]=t.value});
-const XA=new Set(['qed','qedx','qsave','qreset','adexit','books','bkimg','about','top5','apps','soon','fb','annok','reg','recheck','fbsend','admout','adtab','adf','adre','adcsv','adpay','adend','adunpay','adblock','adteach','addev','addevr','adedit','addel','fbread','fbdel','anpost','anedit','anrep','anoff','andel','apadd','lkadd','links','apdel']);
+const XA=new Set(['qed','qedx','qsave','qreset','adexit','books','bkimg','about','top5','apps','soon','fb','annok','reg','recheck','fbsend','admout','adtab','adf','adre','adcsv','adpay','adend','adunpay','adblock','adteach','addev','addevr','adedit','addel','fbread','fbdel','anpost','anedit','anrep','anoff','andel','apadd','lkadd','links','facts','story','snext','sprev','sdone','apdel']);
+/* ===== Bunu bilirdinmi? — şəkilli hekayələr (kitab formatı) ===== */
+const DONMAP=`<svg viewBox="0 0 360 250" class="smap" role="img" aria-label="Don və Volqa çaylarını birləşdirən kanal ideyasının sxematik xəritəsi">
+<rect width="360" height="250" rx="16" fill="#EFE4CC"/>
+<path d="M28 196c20-26 70-34 104-22 22 8 30 26 14 38-24 18-92 14-118-16z" fill="#7FB3BF" stroke="#4F8C99" stroke-width="2"/>
+<path d="M120 140c14-6 30-2 34 8 3 9-8 16-22 15-14-1-22-17-12-23z" fill="#7FB3BF" stroke="#4F8C99" stroke-width="2"/>
+<path d="M300 170c18 4 30 22 28 42-2 18-20 30-34 22-14-8-16-34-8-50 4-8 8-14 14-14z" fill="#7FB3BF" stroke="#4F8C99" stroke-width="2"/>
+<path d="M150 146c10-18 18-42 30-60 10-16 22-22 34-26" fill="none" stroke="#2F6F80" stroke-width="5" stroke-linecap="round"/>
+<path d="M262 30c-14 16-10 34 0 50 12 20 6 40 0 56-6 18 8 30 30 36" fill="none" stroke="#2F6F80" stroke-width="5" stroke-linecap="round"/>
+<path d="M214 60 Q238 70 262 84" fill="none" stroke="#C2560C" stroke-width="4" stroke-dasharray="7 6"/>
+<text x="196" y="44" font-size="15" font-weight="700" fill="#2F6F80">Don</text>
+<text x="272" y="40" font-size="15" font-weight="700" fill="#2F6F80">Volqa</text>
+<text x="210" y="98" font-size="13" font-weight="800" fill="#C2560C">Kanal ideyası</text>
+<text x="60" y="206" font-size="14" font-weight="700" fill="#1d3b44">Qara dəniz</text>
+<text x="98" y="132" font-size="12" font-weight="700" fill="#1d3b44">Azov dənizi</text>
+<text x="146" y="172" font-size="11" fill="#333">Azov</text>
+<text x="238" y="160" font-size="11" fill="#333">Həştərxan</text>
+<text x="292" y="206" font-size="13" font-weight="700" fill="#1d3b44">Xəzər</text><text x="290" y="221" font-size="13" font-weight="700" fill="#1d3b44">dənizi</text>
+<circle cx="152" cy="160" r="4" fill="#333"/><circle cx="276" cy="156" r="4" fill="#333"/>
+<text x="334" y="40" font-size="13" font-weight="800" fill="#333">Ş</text><path d="M338 46v18M332 52l6-8 6 8" stroke="#333" stroke-width="2" fill="none"/>
+</svg>`;
+const STORIES=[{
+ id:'don',tag:'Osmanlı İmperiyası · 1569',title:'383 il sonra gerçəkləşən ideya',sub:'Osmanlının Don-Volqa kanal layihəsi: Qara dənizlə Xəzər dənizini birləşdirmək arzusu',cover:'img/fakt/don1.webp',
+ pages:[
+  {img:'img/fakt/don1.webp',cap:'Don-Volqa layihəsinin 1569-cu ildəki hazırlıq və qazıntı cəhdlərinin bədii təsviri.',kick:'1569 | OSMANLI İMPERİYASI',h:'383 il sonra gerçəkləşən ideya',body:'<p class="lead">Osmanlının Don-Volqa kanal layihəsi: Qara dənizlə Xəzər dənizini birləşdirmək arzusu</p>'},
+  {big:'🏜️',h:'Təsəvvür edin...',body:'<p>XVI əsrdir. Nə müasir ekskavatorlar, nə də güclü su nasosları mövcuddur. Osmanlı dövləti iki böyük çayı birləşdirməyi və gəmilərin Qara dənizdən Xəzər dənizinə qədər üzə bilməsini planlaşdırır.</p>'},
+  {big:'⚔️',h:'Hər şey 1556-da başladı',body:'<p>1556-cı ildə Rusiya çarı IV İvan Həştərxan xanlığını ələ keçirdi. Bu hadisə bölgədə qüvvələr nisbətini dəyişdi və Orta Asiyadan gələn müsəlmanların həcc yollarına maneə yaratdı.</p><p>Osmanlılar yeni bir çıxış yolu axtarmağa başladılar.</p>'},
+  {img:'img/fakt/don2.webp',cap:'Sokollu Mehmet Paşa və xəritə üzərində hazırlıq görən mütəxəssislərin bədii təsviri.',h:'Niyə iki çayı birləşdirmək istəyirdilər?',body:'<p>Sultan II Səlimin hakimiyyəti dövründə sədrəzəm Sokollu Mehmet Paşanın dəstəklədiyi layihə həyata keçirilməyə çalışıldı. 1569-cu il təşəbbüsünə Qasım Paşa rəhbərlik edirdi.</p>'},
+  {big:'🎯',h:'Üç böyük məqsəd',body:'<div class="goal"><b>🕋 Ticarət və həcc</b>Orta Asiyaya gedən yolları asanlaşdırmaq.</div><div class="goal"><b>🛡️ Siyasi məqsəd</b>Rusiyanın cənuba doğru güclənməsini məhdudlaşdırmaq.</div><div class="goal"><b>♟️ Strateji üstünlük</b>Xəzərə çıxmaq və Səfəvilərə qarşı mövqeyi gücləndirmək.</div>'},
+  {svg:DONMAP,cap:'Xəritə sxematikdir, miqyaslı deyil və XVI əsrdəki dəqiq kanal marşrutunu göstərmir.',h:'Bir kanal, iki dəniz',body:'<p>Su yolu ideyasının sadələşdirilmiş xəritəsi.</p><div class="think">🤔 <b>Düşünün:</b> İki çayı birləşdirən kanal ticarətə necə təsir edə bilərdi?</div>'},
+  {big:'⛰️',h:'Böyük plan niyə yarımçıq qaldı?',body:'<p>Çaylar arasındakı mürəkkəb relyef, məhdud texniki imkanlar, ağır təbii şərait, su və ərzaq çatışmazlığı işi çətinləşdirdi. Bəzi araşdırmalarda Krım xanının layihəyə həvəssiz yanaşması da səbəblər arasında göstərilir.</p>'},
+  {big:'🔍',h:'Tarixçilərin mübahisəsi',body:'<p>Kanalın nə qədər qazıldığı dəqiq bilinmir. Bəzi mənbələr qazıntıdan, digərləri isə gəmiləri quru ərazidən keçirmək cəhdindən bəhs edir.</p><p>Hər halda, layihə 1569-cu ildə tamamlanmadı.</p>'},
+  {img:'img/fakt/don3.webp',cap:'1952-ci ildə istifadəyə verilən Volqa-Don kanalında gəmi keçidinin bədii təsviri.',h:'383 il sonra...',body:'<div class="stat"><b>101 km</b>Müasir kanalın uzunluğu</div><p>SSRİ dövründə 1948–1952-ci illərdə inşa edilən Volqa-Don kanalı 1952-ci ildə istifadəyə verildi. Beləliklə, eyni coğrafi ideya yeni texnologiyalarla gerçəkləşdi. Bu, XVI əsrdəki tikintinin davamı deyil, yeni layihə idi.</p>'},
+  {big:'📜',h:'Qısa xronologiya',body:'<div class="stl"><div><b>1556</b>Həştərxanın işğalı</div><div><b>1569</b>Osmanlı təşəbbüsü</div><div><b>1952</b>Kanalın açılışı</div></div><p class="src"><b>Tarixi dəlillər və mənbələr</b><br>[1] Mustafa Işık (2018). Ejderhan Seferi ve Don-Volga Kanal Projesi. Osmanlı arxivinin Mühimmə dəftərlərinə əsaslanan tədqiqat.<br>[2] Kürşad Köse (2020). Rus ve Osmanlı Kaynaklarına Göre Osmanlı Devleti’nin 1569 Astarhan Seferi. Müqayisəli araşdırma.<br>[3] B. N. Yeltsin adına Prezident Kitabxanası. Volqa-Don kanalının açılışı (1952).</p><p class="src">İllüstrasiyalar süni intellektlə yaradılmış bədii rekonstruksiyalardır, arxiv fotoları deyil.</p>'}
+ ]}];
+const SKEY='tarix_story_read';
+function factsView(){
+ const rd=ls.get(SKEY)||[];
+ return top('Bunu bilirdinmi?','Tarixin inanılmaz, amma gerçək hadisələri','home')+STORIES.map((s,i)=>`<button class="scard" data-a="story" data-i="${i}"><span class="sci"><img src="${s.cover}" alt="" loading="lazy"><em>${s.pages.length} səhifə</em></span><span class="sct"><small>${esc(s.tag)}</small><b>${esc(s.title)}</b><span>${esc(s.sub)}</span><i>${rd.includes(s.id)?'✓ Oxunub · yenidən oxu':'📖 Oxumağa başla'}</i></span></button>`).join('')+'<p class="note">Yeni hekayələr tezliklə əlavə olunacaq.</p>';
+}
+function storyView(){
+ const s=STORIES[view.i]||STORIES[0];const n=s.pages.length;
+ return `<div class="sbook"><div class="sbar"><button class="sx" data-a="facts" aria-label="Bağla">✕</button><div class="sbt"><small>Bunu bilirdinmi?</small><b>${esc(s.title)}</b></div><span class="snum" id="snum">1 / ${n}</span></div>
+ <div class="sprog"><i id="sprog" style="width:${100/n}%"></i></div>
+ <div class="spages" id="spages">${s.pages.map((p,k)=>`<section class="spage">${p.img?`<figure><img src="${p.img}" alt="" ${k?'loading="lazy"':''}><figcaption>${esc(p.cap)}</figcaption></figure>`:p.svg?`<figure class="sv">${p.svg}<figcaption>${esc(p.cap)}</figcaption></figure>`:`<div class="sbig">${p.big}</div>`}
+ <div class="stx">${p.kick?`<small class="kick">${p.kick}</small>`:''}<h2>${p.h}</h2>${p.body}${k===n-1?`<button class="gbtn" data-a="sdone" style="margin-top:22px">✓ Oxudum</button>`:''}</div></section>`).join('')}</div>
+ <div class="snav"><button data-a="sprev" id="sprev" aria-label="Əvvəlki səhifə">‹</button><div class="sdots" id="sdots">${s.pages.map((_,k)=>`<i class="${k?'':'on'}"></i>`).join('')}</div><button data-a="snext" id="snext" aria-label="Növbəti səhifə">›</button></div>
+ <p class="shint" id="shint">👉 Səhifəni sola sürüşdür</p></div>`;
+}
+function storyWire(){
+ const box=document.getElementById('spages');if(!box)return;const n=box.children.length;
+ const upd=()=>{const k=Math.round(box.scrollLeft/box.clientWidth);document.getElementById('snum').textContent=(k+1)+' / '+n;document.getElementById('sprog').style.width=((k+1)/n*100)+'%';
+  document.querySelectorAll('#sdots i').forEach((d,j)=>d.classList.toggle('on',j===k));document.getElementById('sprev').disabled=k===0;document.getElementById('snext').disabled=k===n-1;if(k>0)document.getElementById('shint').style.opacity=0};
+ box.addEventListener('scroll',()=>{clearTimeout(box._t);box._t=setTimeout(upd,60)},{passive:true});upd();
+}
+function storyGo(d){const box=document.getElementById('spages');if(box)box.scrollBy({left:d*box.clientWidth,behavior:'smooth'})}
 
 /* ===== Qeydiyyat, abunə, Top 5, elan, müəllim paneli (Google Sheet + Apps Script) ===== */
 const API_URL='https://script.google.com/macros/s/AKfycbwYzRKpSmdn_oqhSZhQqnZjFvgXxQytkzraBr_QJEXuaOUV5UizihqAirzWYxNcyxiLeg/exec';
@@ -926,6 +1031,7 @@ function newHome(){
  ${tile('data-a="soon" data-t="Ödənişli PDF-lər"','wide libt','📄','Ödənişli PDF-lər','Tezliklə')}
  ${tile('data-a="apps"','wide appt','🔗','Digər tətbiqlərimiz',ap.length+' tətbiq · toxun və keç')}
  </div><div class="duo"><button data-a="fb">✍️ Təklif və rəylər</button><button data-a="books">📚 Kitablarımız</button></div>
+ <button class="tile wide factt" data-a="facts" style="margin-top:10px;width:100%"><span class="ic2">💡</span><span class="tx2"><b>Bunu bilirdinmi?</b><small>Tarixin inanılmaz, amma gerçək hadisələri · ${STORIES.length} hekayə</small></span></button>
  <button class="tile wide linkt" data-a="links" style="margin-top:10px;width:100%"><span class="ic2"><svg viewBox="0 0 24 24" width="26" height="26" fill="#fff"><path d="M8 5.5v13l11-6.5z"/></svg></span><span class="tx2"><b>Tarixi videolarla öyrən</b><small>${linksList().length?linksList().length+' video · toxun və izlə':'Tezliklə'}</small></span></button>`;
 }
 function top5View(){
@@ -1004,6 +1110,11 @@ async function handleExtra(a,d,b){
  if(a==='about'){const t=TEACH[+d.i];await modal(esc(t.nm),`<div class="auinfo">${t.about}</div>`,[{t:'Bağla',v:1,p:1}]);return true}
  if(a==='top5'){go({v:'top5'});refreshStatus();return true}
  if(a==='apps'){go({v:'apps'});return true}
+ if(a==='facts'){go({v:'facts'});return true}
+ if(a==='story'){go({v:'story',i:+d.i});return true}
+ if(a==='snext'){storyGo(1);return true}
+ if(a==='sprev'){storyGo(-1);return true}
+ if(a==='sdone'){const s=STORIES[view.i];const rd=ls.get(SKEY)||[];if(!rd.includes(s.id))rd.push(s.id);ls.set(SKEY,rd);toast('Əla! Hekayəni oxudun 👏');go({v:'facts'});return true}
  if(a==='links'){go({v:'links'});refreshStatus();return true}
  if(a==='soon'){go({v:'soon',t:d.t});return true}
  if(a==='books'){go({v:'books'});return true}
