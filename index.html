@@ -188,6 +188,8 @@ a.row .tx span{color:var(--mut)}
 .tile small{font-size:.76rem}
 .tile.bkt .ic2{background:#2E5E4E;color:#fff}
 .tiles{gap:9px}
+
+.fbb{white-space:nowrap;font-size:.8rem;padding:5px 11px}
 .factt{background:linear-gradient(135deg,#2b1a4d,#5b3a8f);color:#fff;border-color:#2b1a4d}.factt small{color:#e4d8ff}.factt .ic2{background:#FFD54F;color:#2b1a4d;font-size:24px}
 .scard{display:flex;gap:14px;width:100%;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:10px;margin-bottom:12px;cursor:pointer;color:var(--ink);box-shadow:0 4px 14px rgb(0 0 0/.06)}
 .sci{position:relative;flex:none;width:120px;height:120px;border-radius:14px;overflow:hidden}
@@ -1131,11 +1133,11 @@ let AD={tab:'u',users:null,fb:null,ann:null,f:'all',busy:false};
 const STN={odenis:'Ödəniş edib',sinaq:'Sınaqda',bitib:'Müddəti bitib',blok:'Bloklanıb',muellim:'Müəllim'};
 async function adLoad(what){
  try{
-  if(what==='u'){AD.users=(await api({a:'users',code:AC})).users||[]}
+  if(what==='u'){AD.err='';AD.users=(await api({a:'users',code:AC})).users||[]}
   if(what==='f'){AD.fb=(await api({a:'feedbacks',code:AC})).list||[]}
   if(what==='e'){AD.ann=(await api({a:'annList',code:AC})).list||[]}
   if(what==='t'){const r=await api({a:'status',phone:'0'}).catch(()=>null);if(r&&r.cfg){CFG=r.cfg;ls.set(CKEY,r.cfg)}}
- }catch(e){toast(e.message);if(what==='u'&&!AD.users)AD.users=[];if(what==='f'&&!AD.fb)AD.fb=[];if(what==='e'&&!AD.ann)AD.ann=[]}
+ }catch(e){toast(e.message);AD.err=e.message;if(what==='u'&&!AD.users)AD.users=[];if(what==='f'&&!AD.fb)AD.fb=[];if(what==='e'&&!AD.ann)AD.ann=[]}
  if(view.v==='adm')render();
 }
 function admView(){
@@ -1144,6 +1146,7 @@ function admView(){
  ${[['u','👥 İstifadəçilər'],['f','✍️ Rəylər'+(fbN?`<span class="bad2">${fbN}</span>`:'')],['e','📌 Elan'],['t','🔗 Tətbiqlər'],['l','▶ Videolar']].map(([k,t])=>`<button class="${AD.tab===k?'on':''}" data-a="adtab" data-k="${k}">${t}</button>`).join('')}</div>`;
  if(AD.tab==='u'){
   if(!AD.users){adLoad('u');return h+'<div class="loading">Yüklənir…</div></div>'}
+  if(AD.err&&!AD.users.length)h+=`<div class="ann" style="background:#FDE7E7;border-color:#E05252;color:#5a0d0d"><b>⚠️ Siyahı yüklənmədi</b><p>Server cavabı: ${esc(AD.err)}</p><p>Panel kodunu dəyişmisinizsə, “🚪 Çıxış” edib yeni kodla yenidən girin. Apps Script-də yeni versiyanın yayımlandığını (Deploy → New version) yoxlayın.</p></div>`;
   const c={all:AD.users.length,sinaq:0,odenis:0,blok:0,muellim:0};AD.users.forEach(u=>{if(c[u.status]!=null)c[u.status]++});
   h+=`<div class="cnt">${[['all','👥 Ümumi'],['sinaq','⏳ Sınaqda'],['odenis','💳 Ödəniş'],['blok','🚫 Blok'],['muellim','👩‍🏫 Müəllim']].map(([k,t])=>`<button class="${AD.f===k?'on':''}" data-a="adf" data-k="${k}">${t}<b>${c[k]}</b></button>`).join('')}</div>
   <div class="duo" style="margin:0 0 10px"><button data-a="adre">↻ Yenilə</button><button data-a="adcsv">⬇️ Siyahı (CSV)</button></div>
